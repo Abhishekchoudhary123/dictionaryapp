@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A beautiful and simple mobile-friendly English to Hindi dictionary web app">
+    <title>English to Hindi Dictionary</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="glass-panel">
+            <h1>Word Meaning</h1>
+            <p class="subtitle">English to Hindi Dictionary</p>
+            
+            <div class="input-group">
+                <input type="text" id="wordInput" placeholder="Enter an English word..." autocomplete="off">
+                <button id="searchBtn">
+                    <span>Get Meaning</span>
+                </button>
+            </div>
+
+            <div id="historyContainer" class="history-container hidden">
+                <div class="history-header">
+                    <h3>Saved for Revision</h3>
+                    <button id="clearHistoryBtn" class="clear-btn">Clear</button>
+                </div>
+                <div id="historyList" class="history-list"></div>
+            </div>
+
+            <div id="resultContainer" class="result-container hidden">
+                <div class="loader hidden" id="loader"></div>
+                
+                <div class="result-content hidden" id="resultContent">
+                    <h2 class="word-display" id="wordDisplay"></h2>
+                    <p class="meaning-display" id="meaningDisplay"></p>
+                </div>
+                
+                <div class="error-message hidden" id="errorMessage"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(err => console.log('SW registration failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>
